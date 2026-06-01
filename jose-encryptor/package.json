@@ -1,0 +1,45 @@
+{
+  "name": "jose-encryptor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AWS Lambda function that encrypts JSON payloads into JWE format using RSA-OAEP",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --coverage --forceExit",
+    "test:unit": "cross-env NODE_OPTIONS=--experimental-vm-modules jest tests/unit --coverage --forceExit",
+    "test:coverage": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --coverage --forceExit",
+    "test:property": "cross-env NODE_OPTIONS=--experimental-vm-modules jest tests/property --coverage --forceExit",
+    "test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watch"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 90,
+        "branches": 85,
+        "functions": 90,
+        "statements": 90
+      }
+    },
+    "transform": {}
+  },
+  "keywords": [
+    "jwe",
+    "jose",
+    "encryption",
+    "aws-lambda",
+    "rsa"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "fast-check": "^4.8.0",
+    "jest": "^30.4.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1057.0",
+    "jose": "^6.2.3"
+  }
+}
